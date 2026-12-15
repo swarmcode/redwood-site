@@ -314,9 +314,395 @@
       margin: 0 auto;
     }
 
+
+    /* ── Under construction strip ─────────────────────────── */
+    .construction-bar {
+      background: var(--gold-light);
+      color: var(--text);
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.6rem 1rem;
+    }
+
+    /* ── Sticky navigation ────────────────────────────────── */
+    html { scroll-padding-top: 64px; }
+    header[id], main section[id] { scroll-margin-top: 64px; }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green-dark);
+      border-bottom: 1px solid rgba(196,154,40,0.35);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="true"] {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold-light);
+    }
+
+    .nav-links a.nav-cta {
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 0.45rem 1.15rem;
+    }
+    .nav-links a.nav-cta:hover,
+    .nav-links a.nav-cta[aria-current="true"] {
+      background: var(--gold-light);
+      color: var(--text);
+      border-color: var(--gold-light);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: 1.5px solid rgba(245,240,232,0.4);
+      border-radius: 6px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.2s;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 760px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.25rem 1.5rem 1.25rem;
+        background: var(--green-dark);
+        border-bottom: 1px solid rgba(196,154,40,0.35);
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid rgba(245,240,232,0.1); }
+      .nav-links li:last-child { border-bottom: none; padding-top: 1rem; }
+      .nav-links a { display: block; padding: 0.95rem 0; font-size: 0.85rem; }
+      .nav-links a.nav-cta { text-align: center; padding: 0.8rem 1rem; }
+    }
+
+    /* ── Generic sections ─────────────────────────────────── */
+    .section { padding: var(--section-gap) 1.5rem; }
+    .section--alt {
+      background: var(--cream-dark);
+      border-top: 1px solid rgba(139,105,20,0.2);
+      border-bottom: 1px solid rgba(139,105,20,0.2);
+    }
+    .section-inner { max-width: var(--max-width); margin: 0 auto; }
+
+    .section-eyebrow {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--crimson);
+      text-align: center;
+      margin-bottom: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .section-lead {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── About ────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .photo-placeholder {
+      width: 200px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: linear-gradient(160deg, var(--green-mid), var(--green-dark));
+      border: 3px solid var(--gold-light);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--cream);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+    .about-text .about-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.6vw, 1.8rem);
+      color: var(--crimson);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+    .credentials {
+      font-size: 0.9rem;
+      border-left: 3px solid var(--gold-light);
+      padding-left: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1.75rem; }
+      .credentials { text-align: left; }
+    }
+
+    /* ── Cards ────────────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: #FBF8F2;
+      border: 1px solid rgba(139,105,20,0.25);
+      border-top: 3px solid var(--gold-light);
+      border-radius: 4px;
+      padding: 1.5rem 1.4rem;
+    }
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--crimson);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+    .card p { color: var(--text-muted); font-size: 0.975rem; line-height: 1.7; }
+
+    /* ── Working together ─────────────────────────────────── */
+    .steps { list-style: none; counter-reset: step; margin-bottom: 2.5rem; }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 0 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .steps li::before {
+      content: counter(step);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      border: 2px solid var(--gold);
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+    .steps h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--crimson);
+      margin-bottom: 0.25rem;
+      line-height: 1.25;
+    }
+    .steps p { color: var(--text-muted); }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+    .fact {
+      text-align: center;
+      padding: 1.1rem 1rem;
+      background: var(--cream-dark);
+      border-radius: 4px;
+      border: 1px solid rgba(139,105,20,0.2);
+    }
+    .fact dt {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .fact dd { color: var(--text); }
+
+    /* ── Testimonials ─────────────────────────────────────── */
+    .section--dark {
+      background: linear-gradient(160deg, var(--green-dark) 0%, #0E2710 100%);
+      color: var(--cream);
+    }
+    .section--dark .section-heading { color: var(--cream); }
+    .section--dark .section-eyebrow { color: var(--gold-light); }
+    .section--dark .section-lead { color: rgba(245,240,232,0.75); }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .quote {
+      border: 1px solid rgba(196,154,40,0.35);
+      border-radius: 4px;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.04);
+    }
+    .quote blockquote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .quote figcaption {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* ── FAQ ──────────────────────────────────────────────── */
+    .faq-item {
+      border-bottom: 1px solid rgba(139,105,20,0.3);
+    }
+    .faq-item:first-of-type { border-top: 1px solid rgba(139,105,20,0.3); }
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1.1rem 2.25rem 1.1rem 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--crimson);
+      position: relative;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      position: absolute;
+      right: 0.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      color: var(--gold);
+      transition: transform 0.2s;
+    }
+    .faq-item[open] summary::after { content: '\2212'; }
+    .faq-item p { color: var(--text-muted); padding: 0 2rem 1.25rem 0; }
+
+    /* ── Contact / under construction ─────────────────────── */
+    .construction-card {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      background: #FBF8F2;
+      border: 2px dashed var(--gold);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .construction-stripe {
+      height: 14px;
+      background: repeating-linear-gradient(45deg, var(--gold-light) 0 14px, var(--text) 14px 28px);
+    }
+    .construction-body { padding: 2rem 1.5rem 2.25rem; }
+    .construction-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      color: var(--crimson);
+      margin-bottom: 0.25rem;
+    }
+    .construction-body .come-back {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--green-mid);
+      margin-bottom: 1rem;
+    }
+    .construction-body p:last-child { color: var(--text-muted); font-size: 0.975rem; }
+
     /* ── Reduced motion ───────────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .nav-toggle span, .nav-links a, .faq-item summary::after { transition: none; }
     }
 
     /* ── Responsive ───────────────────────────────────────── */
@@ -338,8 +724,11 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- ── UNDER CONSTRUCTION STRIP (delete this line when you launch) ── -->
+  <div class="construction-bar" role="status">Under Construction &ndash; Come back soon</div>
+
   <!-- ── HEADER ── -->
-  <header>
+  <header id="home">
     <div class="header-inner">
 
       <!-- Logo badge -->
@@ -358,6 +747,25 @@
     </div>
   </header>
 
+  <!-- ── STICKY NAVIGATION ── -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#home">Redwood Coaching</a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#process">The Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#working-together">Working Together</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <!-- ── MAIN ── -->
   <main id="main-content">
 
@@ -371,7 +779,7 @@
     </section>
 
     <!-- The Redwood Coaching Model: 4 stages -->
-    <section class="story" aria-label="The Redwood Coaching System">
+    <section class="story" id="process" aria-label="The Redwood Coaching System">
       <h2 class="story-heading">The Redwood Process</h2>
 
       <!-- Roots -->
@@ -445,6 +853,165 @@
 
     </section>
 
+    <!-- ════════════════════════════════════════════════════════
+         ABOUT  (EDIT: replace all [bracketed] text and the photo)
+         ════════════════════════════════════════════════════════ -->
+    <section class="section section--alt" id="about" aria-labelledby="about-title">
+      <div class="section-inner">
+        <p class="section-eyebrow">About</p>
+        <h2 class="section-heading" id="about-title">Meet Your Coach</h2>
+
+        <div class="about-grid">
+          <!-- EDIT: replace this div with <img src="your-photo.jpg" alt="Your name" width="200" height="200" style="border-radius:50%;border:3px solid var(--gold-light);object-fit:cover;"> -->
+          <div class="photo-placeholder" role="img" aria-label="Photo of your coach goes here">Your photo here</div>
+
+          <div class="about-text">
+            <h3 class="about-heading">Hello, I&rsquo;m [Your Name]</h3>
+            <p>[Placeholder] I&rsquo;m a personal and professional life coach based in [your location]. I started Redwood Coaching because I believe lasting change begins with strong foundations, not quick fixes.</p>
+            <p>[Placeholder] Before coaching, I spent [number] years working in [your previous career]. That experience taught me [a short lesson or belief that shapes how you coach].</p>
+            <p>[Placeholder] Away from work you&rsquo;ll usually find me [a hobby or interest that makes you relatable].</p>
+            <p class="credentials">Qualifications and memberships: [add your real qualifications and professional memberships here].</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         WHO I WORK WITH  (EDIT: change the three cards to suit)
+         ════════════════════════════════════════════════════════ -->
+    <section class="section" id="who" aria-labelledby="who-title">
+      <div class="section-inner">
+        <p class="section-eyebrow">Who It&rsquo;s For</p>
+        <h2 class="section-heading" id="who-title">Who I Work With</h2>
+        <p class="section-lead">[Placeholder] Coaching can help at many points in life. These are some of the people I most often work with.</p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Feeling stuck</h3>
+            <p>[Placeholder] You know something needs to change but you&rsquo;re not sure what, or where to start.</p>
+          </div>
+          <div class="card">
+            <h3>Changing direction</h3>
+            <p>[Placeholder] You&rsquo;re considering a new career, a new role or a new chapter, and want clarity before you leap.</p>
+          </div>
+          <div class="card">
+            <h3>Stepping up</h3>
+            <p>[Placeholder] You&rsquo;re taking on more responsibility, at work or at home, and want to lead with confidence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         WORKING TOGETHER  (EDIT: steps and details)
+         ════════════════════════════════════════════════════════ -->
+    <section class="section section--alt" id="working-together" aria-labelledby="working-title">
+      <div class="section-inner">
+        <p class="section-eyebrow">How It Works</p>
+        <h2 class="section-heading" id="working-title">Working Together</h2>
+        <p class="section-lead">[Placeholder] Every client is different, but coaching with Redwood usually follows a simple rhythm.</p>
+
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>An initial conversation</h3>
+              <p>[Placeholder] We talk about where you are, where you want to be, and whether we&rsquo;re a good fit.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Shape your plan</h3>
+              <p>[Placeholder] Together we agree your goals and how we&rsquo;ll use the Redwood Process to reach them.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Regular sessions</h3>
+              <p>[Placeholder] We meet on a regular schedule, with space to reflect, take action and review your progress.</p>
+            </div>
+          </li>
+        </ol>
+
+        <dl class="facts">
+          <div class="fact"><dt>Format</dt><dd>[Online / in person / both]</dd></div>
+          <div class="fact"><dt>Session length</dt><dd>[e.g. 60 minutes]</dd></div>
+          <div class="fact"><dt>Frequency</dt><dd>[e.g. every two weeks]</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         TESTIMONIALS  (EDIT: only use real quotes, with permission.
+         Delete this whole section until you have some.)
+         ════════════════════════════════════════════════════════ -->
+    <section class="section section--dark" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="section-inner">
+        <p class="section-eyebrow">Testimonials</p>
+        <h2 class="section-heading" id="testimonials-title">Kind Words</h2>
+
+        <div class="quote-grid">
+          <figure class="quote">
+            <blockquote>&ldquo;[Placeholder testimonial. Replace with a genuine client quote, used with their permission.]&rdquo;</blockquote>
+            <figcaption>[Client name], [role or location]</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;[Placeholder testimonial. Replace with a genuine client quote, used with their permission.]&rdquo;</blockquote>
+            <figcaption>[Client name], [role or location]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         FAQ  (EDIT: review every answer so it reflects how you work)
+         ════════════════════════════════════════════════════════ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-inner">
+        <p class="section-eyebrow">FAQ</p>
+        <h2 class="section-heading" id="faq-title">Common Questions</h2>
+
+        <details class="faq-item">
+          <summary>Is coaching the same as therapy?</summary>
+          <p>[Placeholder, please review] Not quite. Coaching looks forward, focusing on your goals and the steps to reach them, while therapy often explores past experiences and emotional wellbeing. Coaching is not a substitute for medical or mental health treatment.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What happens in a first session?</summary>
+          <p>[Placeholder] Describe what a new client can expect: what you&rsquo;ll ask, how long it lasts, and what they&rsquo;ll leave with.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How long does coaching take?</summary>
+          <p>[Placeholder] Explain typical timeframes, for example a set number of sessions or an ongoing arrangement, and what influences it.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you coach online or in person?</summary>
+          <p>[Placeholder] Explain where you&rsquo;re based, whether you offer video calls, and whether in-person sessions are available.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         CONTACT  (placeholder until you are ready to take enquiries)
+         ════════════════════════════════════════════════════════ -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <p class="section-eyebrow">Contact</p>
+        <h2 class="section-heading" id="contact-title">Get in Touch</h2>
+
+        <div class="construction-card">
+          <div class="construction-stripe" aria-hidden="true"></div>
+          <div class="construction-body">
+            <h3>Under Construction</h3>
+            <p class="come-back">Come back soon</p>
+            <p>Contact details and enquiries will be available here shortly.</p>
+          </div>
+          <div class="construction-stripe" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ── FOOTER ── -->
@@ -459,6 +1026,54 @@
   <script>
     // Auto-update copyright year
     document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    // Mobile menu + scroll highlighting
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var menu = document.getElementById('nav-menu');
+      var links = Array.prototype.slice.call(menu.querySelectorAll('a[href^="#"]'));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      var ticking = false;
+
+      function setOpen(open) {
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+
+      toggle.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+      links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.site-nav')) setOpen(false);
+      });
+
+      function update() {
+        ticking = false;
+        var y = window.scrollY + 120;
+        var current = -1;
+        targets.forEach(function (t, i) {
+          if (t && t.getBoundingClientRect().top + window.scrollY <= y) current = i;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = links.length - 1;
+        }
+        links.forEach(function (a, i) {
+          if (i === current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
   </script>
 
 </body>
