@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Redwood Coaching offers personal and professional life coaching built around a simple model of growth: foundation, identity, action and results." />
+  <link rel="canonical" href="https://www.redwoodcoaching.uk/" />
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Redwood Coaching" />
+  <meta property="og:title" content="Redwood Coaching | Personal &amp; Professional Life Coaching" />
+  <meta property="og:description" content="Personal and professional life coaching built around a simple idea: real growth happens from the ground up." />
+  <meta property="og:url" content="https://www.redwoodcoaching.uk/" />
+  <meta property="og:image" content="https://www.redwoodcoaching.uk/redwoodlogo.png" />
+  <meta property="og:image:alt" content="Redwood Coaching logo: three tall redwood trees with interlocking roots inside a circle" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Redwood Coaching | Personal &amp; Professional Life Coaching" />
+  <meta name="twitter:description" content="Personal and professional life coaching built around a simple idea: real growth happens from the ground up." />
+  <meta name="twitter:image" content="https://www.redwoodcoaching.uk/redwoodlogo.png" />
   <title>Redwood Coaching | Personal &amp; Professional Life Coaching</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -163,20 +177,6 @@
       margin: 0 auto;
     }
 
-    /* ── Intro ────────────────────────────────────────────── */
-    .intro {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 2rem;
-      text-align: center;
-    }
-
-    .intro p {
-      font-size: clamp(1rem, 2.5vw, 1.125rem);
-      color: var(--text-muted);
-      max-width: 60ch;
-      margin: 0 auto;
-    }
 
     /* ── Story section ────────────────────────────────────── */
     .story {
@@ -232,18 +232,6 @@
       height: 28px;
     }
 
-    .stage-body {}
-
-    .stage-label {
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.2rem;
-    }
-
     .stage-title {
       font-family: var(--font-display);
       font-size: clamp(1.15rem, 3vw, 1.4rem);
@@ -257,29 +245,6 @@
       color: var(--text-muted);
       font-size: 0.9875rem;
       line-height: 1.8;
-    }
-
-    /* ── Divider ──────────────────────────────────────────── */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      max-width: var(--max-width);
-      margin: 0 auto 3rem;
-      padding: 0 1.5rem;
-    }
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-light));
-    }
-    .divider::after {
-      background: linear-gradient(90deg, var(--gold-light), transparent);
-    }
-    .divider span {
-      color: var(--gold);
-      font-size: 1.25rem;
     }
 
     /* ── Footer ───────────────────────────────────────────── */
@@ -314,7 +279,7 @@
     .footer-copy {
       font-family: var(--font-body);
       font-size: 0.7rem;
-      color: rgba(245,240,232,0.3);
+      color: rgba(245,240,232,0.65);
       margin-top: 0.5rem;
     }
 
@@ -402,7 +367,7 @@
         <h2 class="mission-heading">What We Do</h2>
         <p class="mission-statement">At Redwood Coaching, we offer personal and professional life coaching built around a simple idea: real growth happens from the ground up.
         <br><br>The life cycle of a redwood tree shapes our coaching system, helping you move from strong foundations to lasting, everyday results.</p>
-             </div>
+      </div>
     </section>
 
     <!-- The Redwood Coaching Model: 4 stages -->
@@ -410,7 +375,7 @@
       <h2 class="story-heading">The Redwood Process</h2>
 
       <!-- Roots -->
-      <article class="stage" aria-label="The Roots: Your Foundation">
+      <article class="stage" aria-label="Roots: Your Foundation">
         <div class="stage-icon" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M14 4 L14 16" stroke="#C49A28" stroke-width="2" stroke-linecap="round"/>
@@ -427,7 +392,7 @@
       </article>
 
       <!-- Trunk -->
-      <article class="stage" aria-label="BE. The Trunk: Who You Choose to Be">
+      <article class="stage" aria-label="Trunk: Who You Choose to Be">
         <div class="stage-icon" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="11" y="3" width="6" height="22" rx="3" fill="#6B3A1A"/>
@@ -443,7 +408,7 @@
       </article>
 
       <!-- Branches -->
-      <article class="stage" aria-label="DO. The Branches: Where You Focus Your Energy">
+      <article class="stage" aria-label="Branches: Where You Focus Your Energy">
         <div class="stage-icon" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <line x1="14" y1="26" x2="14" y2="10" stroke="#8B5A2A" stroke-width="2.4" stroke-linecap="round"/>
@@ -458,13 +423,13 @@
           </svg>
         </div>
         <div class="stage-body">
-         <h3 class="stage-title">Branches: Where You Focus Your Energy</h3>
+          <h3 class="stage-title">Branches: Where You Focus Your Energy</h3>
           <p class="stage-text">Branches are how a tree reaches for the light, and each one grows in its own direction. This is the practical stage. We decide where to focus your energy and take clear, achievable steps. Some branches will flourish quickly, others will need patience, and progress is deliberate rather than rushed.</p>
         </div>
       </article>
 
       <!-- Seeds -->
-      <article class="stage" aria-label="HAVE. The Seeds: What Grows Next">
+      <article class="stage" aria-label="Seeds: What Grows Next">
         <div class="stage-icon" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="14" cy="16" rx="7" ry="9" fill="#2D5A27"/>
