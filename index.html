@@ -492,21 +492,16 @@
       align-items: center;
     }
 
-    .photo-placeholder {
+    .about-photo {
+      display: block;
       width: 200px;
-      aspect-ratio: 1 / 1;
+      height: 200px;
       border-radius: 50%;
-      background: linear-gradient(160deg, var(--green-mid), var(--green-dark));
+      object-fit: cover;
+      object-position: 50% 40%;
       border: 3px solid var(--gold-light);
       box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 1rem;
-      color: var(--cream);
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      background: var(--green-dark);
     }
 
     .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
@@ -862,8 +857,7 @@
         <h2 class="section-heading" id="about-title">Meet Your Coach</h2>
 
         <div class="about-grid">
-          <!-- EDIT: replace this div with <img src="your-photo.jpg" alt="Your name" width="200" height="200" style="border-radius:50%;border:3px solid var(--gold-light);object-fit:cover;"> -->
-          <div class="photo-placeholder" role="img" aria-label="Photo of your coach goes here">Your photo here</div>
+          <img class="about-photo" src="scottprofilepic.jpg" width="200" height="200" alt="Portrait of Scott Redwood, life coach" loading="lazy" decoding="async" />
 
           <div class="about-text">
             <h3 class="about-heading">Hello, I&rsquo;m Scott Redwood</h3>
